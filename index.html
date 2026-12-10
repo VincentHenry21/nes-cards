@@ -158,6 +158,51 @@ textarea.input { min-height: 84px; resize: vertical; }
 .room-chandelier i { width: 7px; height: 7px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px 3px var(--glow); }
 .room-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 26px, transparent 26px 52px); pointer-events: none; }
 .card-table { position: relative; z-index: 1; background: radial-gradient(ellipse at center, var(--felt) 0%, var(--felt-dark) 78%); border: 10px solid var(--rail); border-radius: 50% / 34%; padding: 18px 14px; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.12), inset 0 4px 18px rgba(0,0,0,0.45), 0 10px 24px rgba(0,0,0,0.4); color: #f8fafc; }
+/* ---------- Turn banner, round history, table detail ---------- */
+.turn-banner { display: block; width: fit-content; max-width: 92%; margin: 8px auto; padding: 6px 16px; border-radius: 999px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.35); color: #fff; font-weight: 800; font-size: 14px; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,0.5); box-shadow: 0 2px 8px rgba(0,0,0,0.35); animation: bannerIn 0.25s ease; }
+.turn-banner.win { background: rgba(34,163,90,0.88); border-color: #86efac; }
+.turn-banner.lose { background: rgba(220,38,38,0.88); border-color: #fca5a5; }
+.turn-banner.push { background: rgba(180,83,9,0.88); border-color: #fcd34d; }
+.turn-banner.dealer { background: rgba(0,0,0,0.4); }
+@keyframes bannerIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* Table decorations sit on the felt; game content paints above them. */
+.card-table > .table-inlay, .card-table > .table-bet-circle, .card-table > .table-guide, .card-table > .dealer-tray { position: absolute; pointer-events: none; z-index: 0; }
+.card-table > :not(.table-inlay):not(.table-bet-circle):not(.table-guide):not(.dealer-tray) { position: relative; z-index: 1; }
+.table-inlay { left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0; color: rgba(255,255,255,0.13); font-family: var(--font-head); }
+.table-inlay-mark svg { width: 34px; height: 34px; display: block; }
+.table-inlay-text { font-size: 26px; font-weight: 700; letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.1; }
+.table-bet-circle { left: 50%; top: 57%; width: 46%; height: 86px; transform: translate(-50%, -50%); border: 2px dashed rgba(255,255,255,0.26); border-radius: 50%; }
+.table-guide { left: 50%; top: 0; bottom: 0; width: 62%; transform: translateX(-50%); }
+.table-guide::before, .table-guide::after { content: ''; position: absolute; left: 0; right: 0; border-top: 1.5px dashed rgba(255,255,255,0.2); }
+.table-guide::before { top: 13%; }
+.table-guide::after { bottom: 13%; }
+.dealer-tray { top: 8px; right: 10px; display: flex; gap: 3px; align-items: center; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 3px 8px; }
+.tray-chip { display: inline-flex; }
+.tray-chip svg { width: 18px; height: 18px; display: block; }
+.room-drapes { position: absolute; inset: 0; pointer-events: none; }
+.drape-l, .drape-r { position: absolute; top: 0; width: 54px; height: 46%; background: linear-gradient(180deg, rgba(0,0,0,0.35), transparent); }
+.drape-l { left: 0; border-radius: 0 0 26px 0; }
+.drape-r { right: 0; border-radius: 0 0 0 26px; }
+.room-light-pool { position: absolute; left: 50%; bottom: 4%; width: 70%; height: 90px; transform: translateX(-50%); background: radial-gradient(ellipse at center, var(--glow) 0%, transparent 70%); pointer-events: none; }
+/* Round history panel, under the table. */
+.history-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 14px; margin-top: 12px; text-align: left; color: var(--ink); }
+.history-panel h4 { font-size: 14.5px; margin-bottom: 4px; }
+.history-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 13.5px; }
+.history-row + .history-row { border-top: 1px solid var(--line); }
+.history-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--muted); }
+.history-row.win .history-dot { background: var(--green); }
+.history-row.lose .history-dot { background: var(--red); }
+.history-row.push .history-dot { background: #d97706; }
+.history-text { flex: 1; }
+.history-row .num { font-weight: 700; }
+.history-row.win .num { color: var(--green); }
+.history-row.lose .num { color: var(--red); }
+/* Online opponent status pill. */
+.opp-status { display: flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; max-width: 94%; margin: 8px auto; padding: 5px 14px; border-radius: 999px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+.opp-dot { width: 9px; height: 9px; border-radius: 50%; background: #fbbf24; flex-shrink: 0; }
+.opp-status.you .opp-dot { background: #4ade80; }
+.opp-status.left .opp-dot { background: #f87171; }
+.opp-status.done .opp-dot { background: #e5e7eb; }
 .table-head h2 { text-align: center; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
 .table-sub { text-align: center; font-size: 12.5px; color: rgba(255,255,255,0.75); margin-top: 2px; }
 .table-note { color: rgba(255,255,255,0.8); font-size: 13px; }
@@ -176,6 +221,8 @@ textarea.input { min-height: 84px; resize: vertical; }
 .game-msg { min-height: 22px; text-align: center; font-weight: 600; font-size: 14px; margin: 8px 0; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
 .balance-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 8px 14px; margin: 10px auto; width: fit-content; max-width: 100%; color: #fff; font-size: 14px; }
 .balance-break { display: inline-flex; align-items: center; }
+.recharge-label { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fbbf24; border-radius: 999px; padding: 3px 9px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+html.dark .recharge-label { color: #fde68a; background: #451a03; border-color: #92400e; }
 /* ---------- Real 3D playing cards ---------- */
 .hand-fan { display: flex; justify-content: center; align-items: flex-end; perspective: 700px; min-height: calc(var(--ch) + 10px); }
 .hand-fan.tight .pcard { margin: 0 -9px; }
@@ -319,6 +366,10 @@ textarea.input { min-height: 84px; resize: vertical; }
   .pc-face-card b { font-size: 21px; }
   .pc-face-card i { font-size: 18px; }
   .pc-ace i { font-size: 27px; }
+  .table-inlay-text { font-size: 20px; }
+  .dealer-tray { top: 6px; right: 8px; padding: 2px 6px; }
+  .tray-chip svg { width: 14px; height: 14px; }
+  .table-bet-circle { height: 70px; }
 }
 @media (max-width: 360px) {
   :root { --cw: 48px; --ch: 68px; }
@@ -478,7 +529,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
       <div class="card kpi"><p class="kpi-label" data-i18n="Biggest pot">Biggest pot</p><p class="kpi-value num" id="statBiggestPot">0</p></div>
       <div class="card kpi"><p class="kpi-label" data-i18n="Current streak">Current streak</p><p class="kpi-value num" id="statStreak">0</p></div>
       <div class="card kpi"><p class="kpi-label" data-i18n="Best streak">Best streak</p><p class="kpi-value num" id="statBestStreak">0</p></div>
-      <div class="card kpi"><p class="kpi-label" data-i18n="Chips">Chips</p><p class="kpi-value num" id="statChips">0</p></div>
+      <div class="card kpi"><p class="kpi-label" data-i18n="Chips">Chips</p><p class="kpi-value num" id="statChips">0</p><p class="note" id="statRecharge"></p></div>
       <div class="card kpi"><p class="kpi-label" data-i18n="Total XP">Total XP</p><p class="kpi-value num" id="statXp">0</p></div>
     </div>
   </section>
@@ -556,7 +607,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 <footer class="site-footer">
   <div class="footer-card">
     <span class="footer-logo"><img src="logo-gold.png" alt=""> NES:Cards</span>
-    <span id="footerVersion">NES:Cards v1.0.0</span>
+    <span id="footerVersion">NES:Cards v1.1.0</span>
     <a href="#support" data-i18n="Support">Support</a>
     <a href="#patchnotes" data-i18n="Patch Notes">Patch Notes</a>
     <a href="#terms" data-i18n="Terms and Conditions">Terms and Conditions</a>
@@ -620,7 +671,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 
 <script>
 /* =================================================================
-   NES:Cards v1.0.0 - five casino card games in the NES system.
+   NES:Cards v1.1.0 - five casino card games in the NES system.
    Shan Koe Mee, Texas Holdem Poker, Blackjack, Baccarat, Solitaire.
    Single file, no build step. Modules: Core, Store, Avatars, Account,
    Progress, Achievements, Sounds, Ranks, RankUp, Chips, CardsUI,
@@ -641,11 +692,17 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 
 const Core = (() => {
 /* Rule for future updates: add a new WHATS_NEW entry and bump APP_VERSION, the dialog appears by itself after the update. */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
-const MAINTENANCE = false;
+const MAINTENANCE = true;
 const WHATS_NEW = {
+  '1.1.0': [
+    'Smoother play: turn banners, staggered dealing, a bet slider with quick bets, round history, and smarter bots.',
+    'Redesigned cards: real illustrated Jack, Queen, and King faces, finer pips, and crisper card backs.',
+    'A showpiece table: woven felt, a stitched rail, an inlaid emblem, betting circles, and casino ambience sound.',
+    'Chips keep flowing: 100 chips recharge 10 minutes after you hit zero, and a coffee donation adds 1500 chips.'
+  ],
   '1.0.0': [
     'Welcome to NES:Cards. Shan Koe Mee and Texas Holdem Poker in real casino rooms.',
     'Real 3D cards, real casino chips, 8 room themes, online matches with a code, 26 achievements and medals.',
@@ -654,6 +711,7 @@ const WHATS_NEW = {
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
 const PATCH_DATES = {
+  '1.1.0': '10 Dec 2026',
   '1.0.0': '10 Dec 2026'
 };
 
@@ -672,7 +730,8 @@ function fmtBytes(n) {
 /* ---------------- Settings (one key) ---------------- */
 const SETTINGS_KEY = 'nes_cards_settings';
 const DEFAULT_SETTINGS = {
-  lang: 'en', theme: 'light', appTheme: 'classic', sound: true,
+  lang: 'en', theme: 'light', appTheme: 'classic', sound: true, speed: 'normal',
+  ambience: true, ambienceVol: 0.25,
   lastSeenVersion: '', termsAccepted: '', termsDate: ''
 };
 let settings = {};
@@ -683,6 +742,23 @@ function saveSettingsNow() {
 
 /* ---------------- Language ---------------- */
 const I18N_MY = {
+  'Game speed': 'ဂိမ်း အမြန်နှုန်း',
+  'Recent hands': 'လတ်တလော လက်တွေ',
+  'Casino ambience': 'ကာစီနို ပတ်ဝန်းကျင် အသံ',
+  'Ambience volume': 'ပတ်ဝန်းကျင် အသံ အတိုးအကျယ်',
+  'Dealing…': 'ဝေနေပါတယ်…',
+  'Bet amount': 'လောင်းကြေး ပမာဏ',
+  'Half': 'တစ်ဝက်',
+  'Dealer is drawing…': 'Dealer ဆွဲနေပါတယ်…',
+  'Fast': 'မြန်မြန်',
+  'Normal': 'ပုံမှန်',
+  'Grandmaster': 'ဂရင်းမာစတာ',
+  'No hands yet. Play a hand to see it here.': 'လက်တွေ မရှိသေးပါဘူး။ ဒီမှာ မြင်ရဖို့ လက်တစ်ချောင်း ကစားပါ။',
+  'Opponent is thinking': 'ပြိုင်ဘက် စဉ်းစားနေပါတယ်',
+  'Opponent seems to have left': 'ပြိုင်ဘက် ထွက်သွားပုံ ရပါတယ်',
+  'Rematch requested': 'ပြန်ကစားဖို့ တောင်းဆိုထားပါတယ်',
+  'Rematch requested. Waiting for your opponent to start the new match.': 'ပြန်ကစားဖို့ တောင်းဆိုထားပါတယ်။ ပြိုင်ဘက် ပွဲသစ် စဖို့ စောင့်နေပါတယ်။',
+  'Match over': 'ပွဲ ပြီးသွားပါပြီ',
   'Under maintenance': 'ပြုပြင်နေပါတယ်',
   "We're updating NES:Cards. We'll be back soon.": 'NES:Cards ကို အပ်ဒိတ်လုပ်နေပါတယ်။ မကြာခင် ပြန်လာပါမယ်။',
   'Under maintenance for': 'ပြုပြင်နေတာ',
@@ -756,6 +832,9 @@ const I18N_MY = {
   'Ask on Telegram': 'Telegram မှာ မေးမယ်',
   'Email us': 'အီးမေးလ် ပို့မယ်',
   'Buy the creator a cup of coffee': 'ဖန်တီးသူကို ကော်ဖီ တစ်ခွက် ဝယ်ပေးပါ',
+  'A coffee donation gives 1500 chips.': 'ကော်ဖီ တစ်ခွက် လှူရင် ချစ်ပ် ၁,၅၀၀ ရပါတယ်။',
+  '1500 chips added, thanks for the coffee': 'ချစ်ပ် ၁,၅၀၀ ထည့်ပေးပြီးပါပြီ၊ ကော်ဖီအတွက် ကျေးဇူးတင်ပါတယ်',
+  '1500 chips added': 'ချစ်ပ် ၁,၅၀၀ ထည့်ပေးပြီးပါပြီ',
   'Scan to pay with KBZPay': 'KBZPay နဲ့ ပေးဖို့ စကင်ဖတ်ပါ',
   'Upload your payment screenshot': 'ငွေပေးချေမှု စကရင်ရှော့ တင်ပါ',
   'Your coffees': 'သင့် ကော်ဖီတွေ',
@@ -771,7 +850,9 @@ const I18N_MY = {
   'Locked': 'မရသေးပါ',
   'Chips': 'ချစ်ပ်တွေ',
   'Your chips': 'သင့် ချစ်ပ်တွေ',
-  'Daily refill': 'နေ့စဉ် ဖြည့်ပေးတာ',
+  '100 chips in': 'ချစ်ပ် ၁၀၀ ရဖို့',
+  '100 chips recharged. Good luck!': 'ချစ်ပ် ၁၀၀ ပြန်ဖြည့်ပေးပြီးပါပြီ။ ကံကောင်းပါစေ။',
+  'Out of chips. 100 chips recharge in 10 minutes.': 'ချစ်ပ်တွေ ကုန်သွားပါပြီ။ ၁၀ မိနစ်အတွင်း ချစ်ပ် ၁၀၀ ပြန်ဖြည့်ပေးပါမယ်။',
   'Shan Koe Mee': 'ရှမ်းကိုးမီး',
   'Poker': 'ပိုကာ',
   'Texas Holdem': 'Texas Holdem ပိုကာ',
@@ -796,8 +877,6 @@ const I18N_MY = {
   'Shan! Three of a kind.': 'ရှမ်း။ သုံးကတ် တူပါတယ်။',
   'Total': 'စုစုပေါင်း',
   'Not enough chips': 'ချစ်ပ် မလုံလောက်ပါဘူး',
-  'Daily chips refilled. Good luck!': 'နေ့စဉ် ချစ်ပ်တွေ ဖြည့်ပေးပြီးပါပြီ။ ကံကောင်းပါစေ။',
-  'Out of chips. Come back tomorrow for a daily refill of 1,000 chips.': 'ချစ်ပ်တွေ ကုန်သွားပါပြီ။ မနက်ဖြန် နေ့စဉ် ချစ်ပ် ၁,၀၀၀ ပြန်ဖြည့်ပေးပါမယ်။',
   'Bots are thinking.': 'ဘော့တွေ စဉ်းစားနေပါတယ်။',
   'Waiting for the other player.': 'တခြား ကစားသမားကို စောင့်နေပါတယ်။',
   'Create a match': 'ပွဲ ဖွင့်မယ်',
@@ -1136,8 +1215,10 @@ const LOFI_TRACKS = [
   { name: 'Lofi · Sub_Clair', url: 'https://cdn.pixabay.com/download/audio/2026/08/15/audio_7249b5f798.mp3?filename=sub_clair-lofi-586095.mp3' },
   { name: 'Lofi Music · BLESKSOUND', url: 'https://cdn.pixabay.com/download/audio/2026/11/29/audio_485b046643.mp3?filename=blesksound-lofi-music-643774.mp3' }
 ];
-let _lofiIdx = 0, _lofiFails = 0;
+let _lofiIdx = 0, _lofiFails = 0, _lofiInit = false;
 function initLofi() {
+  if (_lofiInit) return;
+  _lofiInit = true;
   const audio = $('#lofiAudio'), nameEl = $('#lofiTrackName');
   const playBtn = $('#lofiPlayBtn'), nextBtn = $('#lofiNextBtn');
   if (!audio || !playBtn) return;
@@ -1147,6 +1228,8 @@ function initLofi() {
     if (nameEl) nameEl.textContent = LOFI_TRACKS[_lofiIdx].name;
   };
   setTrack(0);
+  audio.addEventListener('play', () => { try { if (typeof Sounds !== 'undefined' && Sounds.Ambience) Sounds.Ambience.duck(true); } catch (e) {} });
+  audio.addEventListener('pause', () => { try { if (typeof Sounds !== 'undefined' && Sounds.Ambience) Sounds.Ambience.duck(false); } catch (e) {} });
   playBtn.addEventListener('click', () => {
     if (audio.paused) audio.play().catch(() => { toast(t('Music unavailable right now')); });
     else audio.pause();
@@ -1177,7 +1260,7 @@ function applyAppTheme(name) {
 return {
   $, $$, esc, uid, todayISO, fmtBytes, t, applyLang, toast, route, go,
   renderVersion, openWhatsNew, closeWhatsNew, maybeShowWhatsNew, renderPatchNotes,
-  termsNeeded, showTermsGate, hideTermsGate, startMaintenance, clearMaintenanceStart, initMaintGame,
+  termsNeeded, showTermsGate, hideTermsGate, startMaintenance, clearMaintenanceStart, initMaintGame, initLofi,
   maintStopwatchTick, applyTheme, applyAppTheme, saveSettingsNow,
   APP_VERSION: APP_VERSION, TERMS_VERSION: TERMS_VERSION, MAINTENANCE: MAINTENANCE,
   WHATS_NEW: WHATS_NEW, PATCH_DATES: PATCH_DATES,
@@ -1555,7 +1638,7 @@ const Progress = (() => {
   let _p = null;
   function blank(id) {
     return {
-      id: id, xp: 0, chips: 1000, lastRefillDate: '',
+      id: id, xp: 0, chips: 1000, brokeAt: 0,
       shanGames: 0, shanWins: 0, shanHands: 0, shanNineWins: 0,
       pokerGames: 0, pokerWins: 0,
       bjGames: 0, bjWins: 0, bjBlackjacks: 0,
@@ -1574,6 +1657,8 @@ const Progress = (() => {
     _p = saved || blank(id);
     if (!_p.pokerWinHands) _p.pokerWinHands = { pair: 0, twoPair: 0, trips: 0, straight: 0, flush: 0, fullHouse: 0, quads: 0, straightFlush: 0 };
     if (!Array.isArray(_p.themesTried)) _p.themesTried = ['classic'];
+    if (typeof _p.brokeAt !== 'number') _p.brokeAt = 0;
+    if ('lastRefillDate' in _p) delete _p.lastRefillDate;
     return _p;
   }
   async function save() {
@@ -1608,18 +1693,53 @@ const Progress = (() => {
     if (!g) return 0;
     return Math.round((w / g) * 100);
   }
-  /* Daily refill: when broke, 1,000 chips once per day, honest and stated. */
-  function refillIfBroke() {
+  /* Chip recharge: when chips hit 0, a 10-minute timer starts. brokeAt is a timestamp per account, so the timer keeps counting even if the app is closed. When it finishes the player gets 100 chips. The timer only runs while chips are 0; winning chips any other way stops it. */
+  const RECHARGE_MS = 10 * 60 * 1000;
+  const RECHARGE_AMOUNT = 100;
+  function rechargeStatus(now) {
     const p = get();
-    if ((p.chips || 0) > 0) return false;
-    const today = Core.todayISO();
-    if (p.lastRefillDate === today) return false;
-    p.chips = 1000;
-    p.lastRefillDate = today;
-    save();
-    return true;
+    const t = now || Date.now();
+    if ((p.chips || 0) > 0) {
+      if (p.brokeAt) { p.brokeAt = 0; save(); }
+      return { status: 'ok' };
+    }
+    if (!p.brokeAt) { p.brokeAt = t; save(); return { status: 'waiting', remaining: RECHARGE_MS }; }
+    const remaining = RECHARGE_MS - (t - p.brokeAt);
+    if (remaining <= 0) return { status: 'due' };
+    return { status: 'waiting', remaining: remaining };
   }
-  return { get: get, load: load, save: save, addXp: addXp, rankFor: rankFor, winRate: winRate, blank: blank, refillIfBroke: refillIfBroke };
+  /* The only path that grants recharge chips. Called by the 1-second tick and by game starts, so a due timer pays out the moment the player comes back. */
+  function rechargeTick(now) {
+    const st = rechargeStatus(now);
+    if (st.status !== 'due') return st;
+    const p = get();
+    p.chips = RECHARGE_AMOUNT;
+    p.brokeAt = 0;
+    save();
+    return { status: 'granted', amount: RECHARGE_AMOUNT };
+  }
+  function rechargeLabel(now) {
+    const st = rechargeStatus(now);
+    if (st.status !== 'waiting' && st.status !== 'due') return '';
+    const s = Math.max(0, Math.ceil((st.remaining || 0) / 1000));
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    return Core.t('100 chips in') + ' ' + mm + ':' + ss;
+  }
+  function rechargeHTML(now) {
+    const label = rechargeLabel(now);
+    if (!label) return '<span class="recharge-label hidden" data-recharge></span>';
+    return '<span class="recharge-label" data-recharge>' + Core.esc(label) + '</span>';
+  }
+  /* Direct chip grant (coffee donations). Clears a running recharge timer, because chips are above 0 again. */
+  function addChips(n) {
+    const p = get();
+    p.chips = (p.chips || 0) + n;
+    if (p.chips > 0) p.brokeAt = 0;
+    save();
+    return p.chips;
+  }
+  return { get: get, load: load, save: save, addXp: addXp, rankFor: rankFor, winRate: winRate, blank: blank, RECHARGE_MS: RECHARGE_MS, RECHARGE_AMOUNT: RECHARGE_AMOUNT, rechargeStatus: rechargeStatus, rechargeTick: rechargeTick, rechargeLabel: rechargeLabel, rechargeHTML: rechargeHTML, addChips: addChips };
 })();
 
 /* ---------------- Achievements and medals: 26, all from recorded stats ---------------- */
@@ -1737,7 +1857,115 @@ const Sounds = (() => {
   function win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 'sine', 0.12, i * 0.11)); }
   function lose() { [392, 330, 262].forEach((f, i) => tone(f, 0.25, 'sine', 0.09, i * 0.14)); }
   function key() { tone(520, 0.06, 'triangle', 0.07); }
-  return { deal: deal, flip: flip, chipClick: chipClick, chipClack: chipClack, win: win, lose: lose, key: key };
+  /* Casino ambience: soft synthesized room sound. A looped filtered-noise
+     murmur with a slow swell, occasional distant chip clicks, and a low
+     lounge pad. Web Audio only, no files. The master gain follows the
+     Ambience volume setting and drops to 30% while the lofi player plays. */
+  const Ambience = (() => {
+    let nodes = null;
+    let enabled = null; /* null = follow Core.settings.ambience */
+    let ducked = false;
+    let vol = null; /* null = follow Core.settings.ambienceVol */
+    function wantOn() {
+      if (!Core.settings.sound) return false;
+      const en = enabled != null ? enabled : Core.settings.ambience !== false;
+      return !!en;
+    }
+    function level() {
+      const v = vol != null ? vol : (Core.settings.ambienceVol != null ? Core.settings.ambienceVol : 0.25);
+      return Math.max(0, Math.min(1, v)) * (ducked ? 0.3 : 1);
+    }
+    function ensureNodes() {
+      const c = ctx();
+      if (!c) return null;
+      if (nodes) return nodes;
+      const master = c.createGain();
+      master.gain.value = 0;
+      master.connect(c.destination);
+      /* Murmur: 2 seconds of brownish noise, looped through a lowpass. */
+      const len = c.sampleRate * 2;
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+      const src = c.createBufferSource();
+      src.buffer = buf; src.loop = true;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 0.4;
+      const murmurGain = c.createGain(); murmurGain.gain.value = 0.5;
+      src.connect(lp); lp.connect(murmurGain); murmurGain.connect(master);
+      src.start();
+      /* Slow swell on the murmur so the room breathes instead of humming flat. */
+      const lfo = c.createOscillator(); lfo.frequency.value = 0.07;
+      const lfoGain = c.createGain(); lfoGain.gain.value = 0.18;
+      lfo.connect(lfoGain); lfoGain.connect(murmurGain.gain); lfo.start();
+      /* Lounge pad: three soft detuned triangle tones through a lowpass, very low. */
+      const padFilter = c.createBiquadFilter(); padFilter.type = 'lowpass'; padFilter.frequency.value = 900;
+      const padGain = c.createGain(); padGain.gain.value = 0.05;
+      [220, 277.18, 329.63].forEach((f, i) => {
+        const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = (i - 1) * 4;
+        o.connect(padFilter); o.start();
+      });
+      padFilter.connect(padGain); padGain.connect(master);
+      nodes = { master: master, clickTimer: null, started: false };
+      return nodes;
+    }
+    function scheduleClick() {
+      if (!nodes) return;
+      const wait = 3500 + Math.random() * 5500;
+      nodes.clickTimer = setTimeout(() => {
+        try {
+          if (nodes && nodes.started) {
+            const c = ctx();
+            if (c) {
+              const o = c.createOscillator(), g = c.createGain();
+              o.type = 'sine'; o.frequency.value = 1900 + Math.random() * 900;
+              g.gain.setValueAtTime(0.0001, c.currentTime);
+              g.gain.exponentialRampToValueAtTime(0.05, c.currentTime + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.07);
+              o.connect(g); g.connect(nodes.master);
+              o.start(); o.stop(c.currentTime + 0.1);
+            }
+          }
+        } catch (e) {}
+        scheduleClick();
+      }, wait);
+    }
+    function start() {
+      if (!wantOn()) return false;
+      const n = ensureNodes();
+      if (!n) return false;
+      const c = ctx();
+      if (!c) return false;
+      n.master.gain.setTargetAtTime(level(), c.currentTime, 0.4);
+      if (!n.started) { n.started = true; scheduleClick(); }
+      return true;
+    }
+    function stop() {
+      if (!nodes) return;
+      try { const c = ctx(); if (c) nodes.master.gain.setTargetAtTime(0.0001, c.currentTime, 0.15); } catch (e) {}
+      if (nodes.clickTimer) { clearTimeout(nodes.clickTimer); nodes.clickTimer = null; }
+      nodes.started = false;
+    }
+    function setEnabled(on) {
+      enabled = !!on;
+      Core.settings.ambience = !!on;
+      if (on) start(); else stop();
+    }
+    function setVolume(v) {
+      vol = Math.max(0, Math.min(1, Number(v) || 0));
+      Core.settings.ambienceVol = vol;
+      if (nodes && nodes.started) { const c = ctx(); if (c) nodes.master.gain.setTargetAtTime(level(), c.currentTime, 0.1); }
+    }
+    function duck(on) {
+      ducked = !!on;
+      if (nodes && nodes.started) { const c = ctx(); if (c) nodes.master.gain.setTargetAtTime(level(), c.currentTime, 0.3); }
+    }
+    function state() {
+      return { started: !!(nodes && nodes.started), enabled: enabled != null ? enabled : Core.settings.ambience !== false, ducked: ducked, volume: vol != null ? vol : (Core.settings.ambienceVol != null ? Core.settings.ambienceVol : 0.25) };
+    }
+    return { start: start, stop: stop, duck: duck, setEnabled: setEnabled, setVolume: setVolume, state: state };
+  })();
+  return { deal: deal, flip: flip, chipClick: chipClick, chipClack: chipClack, win: win, lose: lose, key: key, Ambience: Ambience };
 })();
 
 /* ---------------- Ranks: card-themed ladder with SVG badges ----------------
@@ -1933,12 +2161,20 @@ const Chips = (() => {
     const balance = () => (typeof o.balance === 'function' ? o.balance() : (o.balance || 0));
     function render() {
       const bal = balance();
+      const maxBet = Math.floor(bal / 10) * 10;
       host.innerHTML =
         '<div class="chip-select" role="group" aria-label="Chip selector">' +
         DENOMS.slice().reverse().map(d =>
           '<button type="button" class="chip-btn' + (bet + d > bal ? ' disabled' : '') + '" data-denom="' + d + '" ' + (bet + d > bal ? 'disabled' : '') + ' aria-label="Add ' + d + ' chips">' +
           chipSVG(d, 52) + '</button>').join('') +
         '</div>' +
+        '<div class="bet-slider-row"><input type="range" class="bet-slider" id="betSlider" min="0" max="' + maxBet + '" step="10" value="' + bet + '" aria-label="' + Core.esc(Core.t('Bet amount')) + '">' +
+        '<div class="quick-bets">' +
+        '<button type="button" class="btn ghost small" data-q="10">+10</button>' +
+        '<button type="button" class="btn ghost small" data-q="50">+50</button>' +
+        '<button type="button" class="btn ghost small" data-q="100">+100</button>' +
+        '<button type="button" class="btn ghost small" data-q="half">' + Core.esc(Core.t('Half')) + '</button>' +
+        '<button type="button" class="btn ghost small" data-q="all">' + Core.esc(Core.t('All in')) + '</button></div></div>' +
         '<div class="bet-line"><span>' + Core.esc(Core.t('Your bet')) + ': <b class="num" id="betAmount">' + bet + '</b></span>' +
         '<span class="bet-break">' + breakdownHTML(bet) + '</span></div>' +
         '<div class="toolbar-row" style="justify-content:center;">' +
@@ -1949,6 +2185,28 @@ const Chips = (() => {
         const d = Number(b.dataset.denom);
         if (bet + d > balance()) return;
         bet += d;
+        Sounds.chipClick();
+        render();
+        if (o.onChange) o.onChange(bet);
+      }));
+      const slider = host.querySelector('#betSlider');
+      if (slider) {
+        slider.addEventListener('input', () => {
+          bet = Math.max(0, Math.min(Number(slider.value) || 0, balance()));
+          const amt = host.querySelector('#betAmount');
+          if (amt) amt.textContent = bet;
+          const brk = host.querySelector('.bet-break');
+          if (brk) brk.innerHTML = breakdownHTML(bet);
+          if (o.onChange) o.onChange(bet);
+        });
+        slider.addEventListener('change', () => { render(); });
+      }
+      host.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+        const q = b.dataset.q;
+        const bal = balance();
+        if (q === 'all') bet = bal;
+        else if (q === 'half') bet = Math.floor(bal / 2 / 10) * 10;
+        else bet = Math.min(bal, bet + Number(q));
         Sounds.chipClick();
         render();
         if (o.onChange) o.onChange(bet);
@@ -1973,14 +2231,45 @@ const Chips = (() => {
 const CardsUI = (() => {
   const SUITS = { s: { red: false, name: 'Spades' }, h: { red: true, name: 'Hearts' }, d: { red: true, name: 'Diamonds' }, c: { red: false, name: 'Clubs' } };
   /* Suit pips drawn as inline SVG paths, never text glyphs or emoji. */
+  function suitPath(s) {
+    if (s === 'h') return '<path d="M50 88 C20 60 8 40 20 26 C30 14 46 18 50 30 C54 18 70 14 80 26 C92 40 80 60 50 88 Z"/>';
+    if (s === 'd') return '<path d="M50 6 L86 50 L50 94 L14 50 Z"/>';
+    if (s === 'c') return '<circle cx="50" cy="34" r="20"/><circle cx="30" cy="62" r="20"/><circle cx="70" cy="62" r="20"/><path d="M46 62 L54 62 L58 90 L42 90 Z"/>';
+    return '<path d="M50 8 C60 26 78 34 82 50 C85 64 74 72 64 70 C70 76 74 82 76 88 L24 88 C26 82 30 76 36 70 C26 72 15 64 18 50 C22 34 40 26 50 8 Z"/>';
+  }
   function suitSVG(s, px) {
     const size = px || 16;
-    let shape = '';
-    if (s === 'h') shape = '<path d="M50 88 C20 60 8 40 20 26 C30 14 46 18 50 30 C54 18 70 14 80 26 C92 40 80 60 50 88 Z"/>';
-    else if (s === 'd') shape = '<path d="M50 6 L86 50 L50 94 L14 50 Z"/>';
-    else if (s === 'c') shape = '<circle cx="50" cy="34" r="20"/><circle cx="30" cy="62" r="20"/><circle cx="70" cy="62" r="20"/><path d="M46 62 L54 62 L58 90 L42 90 Z"/>';
-    else shape = '<path d="M50 8 C60 26 78 34 82 50 C85 64 74 72 64 70 C70 76 74 82 76 88 L24 88 C26 82 30 76 36 70 C26 72 15 64 18 50 C22 34 40 26 50 8 Z"/>';
-    return '<svg class="suit-svg" width="' + size + '" height="' + size + '" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">' + shape + '</svg>';
+    return '<svg class="suit-svg" width="' + size + '" height="' + size + '" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">' + suitPath(s) + '</svg>';
+  }
+  /* Illustrated court cards: a real face per rank, drawn in inline SVG.
+     Jack: young face, small coronet. Queen: crowned, golden hair.
+     King: tall crown, grey hair, beard. Robe in the suit color. */
+  function courtFaceHTML(card) {
+    const suit = SUITS[card.s];
+    const cls = suit.red ? ' red' : ' black';
+    const ink = suit.red ? '#b91c1c' : '#1f2937';
+    const gold = '#b45309';
+    const panel = suit.red ? '#fef2f2' : '#f1f5f9';
+    const r = card.r;
+    let crown = '';
+    if (r === 11) crown = '<path d="M17 15 L20 8 L26 13 L32 8 L35 15 Z" fill="' + gold + '"/>';
+    else if (r === 12) crown = '<path d="M15 16 L18 6 L23 12 L26 5 L29 12 L34 6 L37 16 Z" fill="' + gold + '"/><circle cx="26" cy="12" r="1.8" fill="#dc2626"/>';
+    else crown = '<path d="M14 17 L17 4 L22 11 L26 3 L30 11 L35 4 L38 17 Z" fill="' + gold + '"/><circle cx="26" cy="10" r="2" fill="#dc2626"/>';
+    let hair = '';
+    if (r === 11) hair = '<path d="M17 28 Q17 19 26 19 Q35 19 35 28 Q35 23 30 22 Q26 21 22 22 Q17 23 17 28 Z" fill="#3f2d1e"/>';
+    else if (r === 12) hair = '<path d="M16 30 Q15 18 26 18 Q37 18 36 30 L33 30 Q34 22 26 21 Q18 22 19 30 Z" fill="#d97706"/>' +
+      '<path d="M16 30 Q15 38 17 44 L19 38 Z" fill="#d97706"/><path d="M36 30 Q37 38 35 44 L33 38 Z" fill="#d97706"/>';
+    else hair = '<path d="M17 27 Q17 19 26 19 Q35 19 35 27 Q33 21 26 21 Q19 21 17 27 Z" fill="#9ca3af"/>';
+    const beard = r === 13 ? '<path d="M18 36 Q20 50 26 52 Q32 50 34 36 Q32 42 26 42 Q20 42 18 36 Z" fill="#d1d5db"/>' : '';
+    const face = '<ellipse cx="26" cy="31" rx="9" ry="11" fill="#f2c89b"/>' + hair +
+      '<circle cx="22.5" cy="30" r="1.1" fill="#241a10"/><circle cx="29.5" cy="30" r="1.1" fill="#241a10"/>' +
+      '<path d="M23.5 37 Q26 38.5 28.5 37" stroke="#a16207" stroke-width="1" fill="none" stroke-linecap="round"/>' + beard;
+    const robe = '<path d="M8 66 L14 48 L38 48 L44 66 Z" fill="' + ink + '"/>' +
+      '<g transform="translate(21,54) scale(0.1)" fill="#fde68a">' + suitPath(card.s) + '</g>';
+    return '<span class="pc-court' + cls + '"><svg viewBox="0 0 52 74" aria-hidden="true">' +
+      '<rect x="2" y="2" width="48" height="70" rx="4" fill="#fffdf6" stroke="' + ink + '" stroke-width="1.2"/>' +
+      '<rect x="5.5" y="5.5" width="41" height="63" rx="3" fill="' + panel + '"/>' +
+      crown + face + robe + '</svg></span>';
   }
   const RANKS = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
   function rankLabel(r) { return RANKS[r] || String(r); }
@@ -2011,12 +2300,12 @@ const CardsUI = (() => {
       '<span class="pc-corner br' + cls + '"><b>' + rankLabel(card.r) + '</b>' + suitSVG(card.s, 12) + '</span>';
     let center = '';
     if (card.r >= 11 && card.r <= 13) {
-      center = '<span class="pc-face-card' + cls + '"><b>' + rankLabel(card.r) + '</b>' + suitSVG(card.s, 22) + '</span>';
+      center = courtFaceHTML(card);
     } else if (card.r === 14) {
       center = '<span class="pc-ace' + cls + '">' + suitSVG(card.s, 34) + '</span>';
     } else {
       center = '<span class="pc-pips">' + (PIPS[card.r] || []).map(p =>
-        '<i class="pc-pip' + cls + '" style="left:' + (p[0] * 100) + '%;top:' + (p[1] * 100) + '%;">' + suitSVG(card.s, 14) + '</i>').join('') + '</span>';
+        '<i class="pc-pip' + cls + '" style="left:' + (p[0] * 100) + '%;top:' + (p[1] * 100) + '%;' + (p[1] > 0.5 ? 'transform:translate(-50%,-50%) rotate(180deg);' : '') + '">' + suitSVG(card.s, 14) + '</i>').join('') + '</span>';
     }
     return corner + center;
   }
@@ -2026,7 +2315,10 @@ const CardsUI = (() => {
     const dx = (o.dx != null ? o.dx : 0);
     const faceUp = o.faceUp ? ' face-up' : '';
     const small = o.small ? ' small' : '';
-    return '<div class="pcard' + small + '" style="--rot:' + rot + 'deg;--dx:' + dx + 'px" data-card="' + card.r + card.s + '">' +
+    const playable = o.playable ? ' playable' : '';
+    const dealIn = o.dealIn ? ' deal-in' : '';
+    const dstyle = o.dealIn ? ' animation-delay:' + (o.dealDelay || 0) + 'ms;' : '';
+    return '<div class="pcard' + small + playable + dealIn + '" style="--rot:' + rot + 'deg;--dx:' + dx + 'px;' + dstyle + '" data-card="' + card.r + card.s + '">' +
       '<div class="pcard-inner' + faceUp + '">' +
       '<div class="pcard-face pcard-front">' + cardFaceHTML(card) + '</div>' +
       '<div class="pcard-face pcard-back"><span class="pc-back-pattern"></span></div>' +
@@ -2041,22 +2333,36 @@ const CardsUI = (() => {
   function handHTML(cards, opts) {
     const o = opts || {};
     const n = cards.length;
+    const spread = o.spread != null ? o.spread : (n > 5 ? 4 : 7);
+    const gap = o.gap != null ? o.gap : (n > 5 ? 5 : 10);
     return '<div class="hand-fan' + (o.tight ? ' tight' : '') + '">' + cards.map((c, i) => {
       const mid = (n - 1) / 2;
-      const rot = (i - mid) * (o.spread != null ? o.spread : 7);
-      const dx = (i - mid) * (o.gap != null ? o.gap : 10);
-      return cardHTML(c, { rot: rot, dx: dx, faceUp: o.faceUp !== false, small: o.small });
+      const rot = (i - mid) * spread;
+      const dx = (i - mid) * gap;
+      return cardHTML(c, { rot: rot, dx: dx, faceUp: o.faceUp !== false, small: o.small, playable: o.playable, dealIn: o.stagger, dealDelay: o.stagger ? i * 120 : 0 });
     }).join('') + '</div>';
   }
-  /* Casino room shell: warm glow, wood or velvet panels, floor hint, table. */
+  /* Turn banner: one clear line that says whose turn it is. */
+  function turnBannerHTML(text, kind) {
+    return '<div class="turn-banner' + (kind ? ' ' + kind : '') + '">' + Core.esc(text) + '</div>';
+  }
+  /* Casino room shell: warm glow, wood grain panels, velvet drapes, light pools,
+     and a showpiece table with an inlaid emblem, betting circle, and chip tray. */
   function roomHTML(inner, opts) {
     const o = opts || {};
     return '<div class="casino-room" data-room="' + Core.esc(Core.settings.appTheme) + '">' +
       '<div class="room-glow" aria-hidden="true"></div>' +
+      '<div class="room-drapes" aria-hidden="true"><i class="drape-l"></i><i class="drape-r"></i></div>' +
       '<div class="room-panels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
       '<div class="room-chandelier" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<div class="room-floor" aria-hidden="true"></div>' +
-      '<div class="card-table">' + inner + '</div>' +
+      '<div class="room-light-pool" aria-hidden="true"></div>' +
+      '<div class="card-table">' +
+      '<div class="table-inlay" aria-hidden="true"><span class="table-inlay-mark">' + suitSVG('s', 30) + '</span><span class="table-inlay-text">NES</span></div>' +
+      '<div class="table-bet-circle" aria-hidden="true"></div>' +
+      '<div class="table-guide" aria-hidden="true"></div>' +
+      '<div class="dealer-tray" aria-hidden="true">' + [1000, 500, 100, 50, 10].map(d => '<span class="tray-chip">' + Chips.chipSVG(d, 18) + '</span>').join('') + '</div>' +
+      inner + '</div>' +
       '</div>';
   }
   function seatHTML(avatarKey, name, rankName, sub) {
@@ -2066,9 +2372,12 @@ const CardsUI = (() => {
   }
   function delay(ms) {
     if (CardsGame.fastMode) return Promise.resolve();
-    return new Promise(res => setTimeout(res, ms));
+    let sp = 'normal';
+    try { sp = Core.settings.speed || 'normal'; } catch (e) {}
+    const m = sp === 'fast' ? Math.round(ms * 0.45) : ms;
+    return new Promise(res => setTimeout(res, m));
   }
-  return { SUITS: SUITS, suitSVG: suitSVG, rankLabel: rankLabel, newDeck: newDeck, cardHTML: cardHTML, cardBackHTML: cardBackHTML, handHTML: handHTML, cardFaceHTML: cardFaceHTML, roomHTML: roomHTML, seatHTML: seatHTML, delay: delay };
+  return { SUITS: SUITS, suitSVG: suitSVG, suitPath: suitPath, courtFaceHTML: courtFaceHTML, rankLabel: rankLabel, newDeck: newDeck, cardHTML: cardHTML, cardBackHTML: cardBackHTML, handHTML: handHTML, cardFaceHTML: cardFaceHTML, roomHTML: roomHTML, seatHTML: seatHTML, turnBannerHTML: turnBannerHTML, delay: delay };
 })();
 
 /* ---------------- Poker hand evaluator ----------------
@@ -2171,7 +2480,8 @@ const ShanGame = (() => {
   }
   function start() {
     S = blank();
-    Progress.refillIfBroke();
+    const rc = Progress.rechargeTick();
+    if (rc.status === 'granted') Core.toast(Core.t('100 chips recharged. Good luck!'));
     render();
   }
   function render() {
@@ -2183,7 +2493,7 @@ const ShanGame = (() => {
       inner = '<div class="table-head"><h2>' + Core.esc(Core.t('Shan Koe Mee')) + '</h2>' +
         '<p class="table-sub">' + Core.esc(Core.t('Virtual chips only. No real money is used or won in this app.')) + '</p></div>' +
         '<div class="balance-row"><span>' + Core.esc(Core.t('Your chips')) + ': <b class="num">' + p.chips + '</b></span>' +
-        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span></div>' +
+        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span>' + Progress.rechargeHTML() + '</div>' +
         '<div class="seat-row">' + CardsUI.seatHTML('dealer', Core.t('Dealer'), 'Pro', '') + '</div>' +
         '<div id="shanSelector"></div>' +
         '<div class="toolbar-row" style="justify-content:center;margin-top:12px;">' +
@@ -2192,20 +2502,22 @@ const ShanGame = (() => {
     } else {
       const res = S.result;
       inner = '<div class="table-head"><h2>' + Core.esc(Core.t('Shan Koe Mee')) + '</h2></div>' +
+        (S.phase === 'done' && res ? CardsUI.turnBannerHTML(res.text, res.outcome === 'win' ? 'win' : res.outcome === 'lose' ? 'lose' : 'push') : CardsUI.turnBannerHTML(Core.t('Dealing…'), 'dealer')) +
         '<div class="seat-row">' + CardsUI.seatHTML('dealer', Core.t('Dealer'), 'Pro', '') +
-        '<div class="hand-zone" id="dealerHand">' + CardsUI.handHTML(S.dealer, { faceUp: S.phase === 'done' }) + '</div>' +
+        '<div class="hand-zone" id="dealerHand">' + CardsUI.handHTML(S.dealer, { faceUp: S.phase === 'done', stagger: S.phase !== 'done' }) + '</div>' +
         '<div class="hand-total num" id="dealerTotal">' + (S.phase === 'done' ? (GameShared.isShan(S.dealer) ? Core.esc(Core.t('Shan! Three of a kind.')) : Core.esc(Core.t('Total')) + ': ' + GameShared.mod10Total(S.dealer)) : '') + '</div></div>' +
-        '<div class="pot-zone" id="potZone">' + Chips.stackHTML(S.bet * 2) + '<span class="pot-label">' + Core.esc(Core.t('Pot')) + '</span></div>' +
+        '<div class="pot-zone' + (S.phase === 'done' && res ? (res.outcome === 'win' ? ' pot-win' : res.outcome === 'lose' ? ' pot-lose' : '') : '') + '" id="potZone">' + Chips.stackHTML(S.bet * 2) + '<span class="pot-label">' + Core.esc(Core.t('Pot')) + '</span></div>' +
         '<div class="seat-row">' + CardsUI.seatHTML(Account.get().avatar || 'dealer', Account.get().name, Progress.rankFor(p.xp).cur.name, '') +
-        '<div class="hand-zone" id="playerHand">' + CardsUI.handHTML(S.player, { faceUp: true }) + '</div>' +
+        '<div class="hand-zone" id="playerHand">' + CardsUI.handHTML(S.player, { faceUp: true, stagger: S.phase !== 'done' }) + '</div>' +
         '<div class="hand-total num">' + (GameShared.isShan(S.player) ? Core.esc(Core.t('Shan! Three of a kind.')) : Core.esc(Core.t('Total')) + ': ' + GameShared.mod10Total(S.player)) + '</div></div>' +
-        '<p class="game-msg" id="shanMsg">' + (res ? Core.esc(res.text) : '') + '</p>' +
+        '<p class="game-msg" id="shanMsg"></p>' +
         '<div class="balance-row"><span>' + Core.esc(Core.t('Your chips')) + ': <b class="num" id="shanChips">' + p.chips + '</b></span>' +
-        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span></div>' +
+        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span>' + Progress.rechargeHTML() + '</div>' +
         (S.phase === 'done' ?
           '<div class="toolbar-row" style="justify-content:center;"><button type="button" class="btn" id="shanAgainBtn">' + Core.esc(Core.t('New hand')) + '</button>' +
           '<button type="button" class="btn ghost" id="shanLeaveBtn">' + Core.esc(Core.t('Leave table')) + '</button></div>' : '');
     }
+    inner += CardsGame.historyHTML('shan');
     host.innerHTML = CardsUI.roomHTML(inner);
     if (S.phase === 'bet') {
       const selHost = document.getElementById('shanSelector');
@@ -2253,6 +2565,7 @@ const ShanGame = (() => {
       GameShared.recordLoss(p);
       Sounds.lose();
     }
+    CardsGame.recordHistory('shan', outcome, text, outcome === 'push' ? 0 : S.bet);
     S.result = { outcome: outcome, text: text };
     S.phase = 'done';
     Progress.save().then(() => Achievements.checkUnlocks()).then(() => render());
@@ -2292,7 +2605,7 @@ const ShanGame = (() => {
 const BlackjackGame = (() => {
   let S = null;
   function blank() {
-    return { phase: 'bet', bet: 0, doubled: false, deck: [], player: [], dealer: [], dealerHidden: true, result: null, selector: null };
+    return { phase: 'bet', bet: 0, doubled: false, deck: [], player: [], dealer: [], dealerHidden: true, result: null, selector: null, banner: '' };
   }
   function bestValue(hand) {
     let total = 0, aces = 0;
@@ -2305,7 +2618,7 @@ const BlackjackGame = (() => {
     return total;
   }
   function isBlackjack(hand) { return hand.length === 2 && bestValue(hand) === 21; }
-  function start() { S = blank(); Progress.refillIfBroke(); render(); }
+  function start() { S = blank(); const rc = Progress.rechargeTick(); if (rc.status === 'granted') Core.toast(Core.t('100 chips recharged. Good luck!')); render(); }
   function render() {
     const host = document.getElementById('gameArea');
     if (!host) return;
@@ -2315,7 +2628,7 @@ const BlackjackGame = (() => {
       inner = '<div class="table-head"><h2>Blackjack</h2>' +
         '<p class="table-sub">' + Core.esc(Core.t('Virtual chips only. No real money is used or won in this app.')) + '</p></div>' +
         '<div class="balance-row"><span>' + Core.esc(Core.t('Your chips')) + ': <b class="num">' + p.chips + '</b></span>' +
-        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span></div>' +
+        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span>' + Progress.rechargeHTML() + '</div>' +
         '<div class="seat-row">' + CardsUI.seatHTML('dealer', Core.t('Dealer'), 'Pro', '') + '</div>' +
         '<div id="bjSelector"></div>' +
         '<div class="toolbar-row" style="justify-content:center;margin-top:12px;">' +
@@ -2325,16 +2638,17 @@ const BlackjackGame = (() => {
       const dealerShown = S.dealerHidden ? [S.dealer[0]] : S.dealer;
       const dealerVal = S.dealerHidden ? bestValue([S.dealer[0]]) : bestValue(S.dealer);
       inner = '<div class="table-head"><h2>Blackjack</h2></div>' +
+        (S.phase === 'play' ? CardsUI.turnBannerHTML(Core.t('Your turn')) : S.banner ? CardsUI.turnBannerHTML(S.banner, 'dealer') : S.result ? CardsUI.turnBannerHTML(S.result.text, S.result.outcome === 'win' ? 'win' : S.result.outcome === 'lose' ? 'lose' : 'push') : '') +
         '<div class="seat-row">' + CardsUI.seatHTML('dealer', Core.t('Dealer'), 'Pro', '') +
-        '<div class="hand-zone">' + CardsUI.handHTML(dealerShown, { faceUp: true }) + (S.dealerHidden ? CardsUI.cardBackHTML({ rot: 4, dx: 4 }) : '') + '</div>' +
+        '<div class="hand-zone">' + CardsUI.handHTML(dealerShown, { faceUp: true, stagger: S.phase === 'play' }) + (S.dealerHidden ? CardsUI.cardBackHTML({ rot: 4, dx: 4 }) : '') + '</div>' +
         '<div class="hand-total num">' + Core.esc(Core.t('Total')) + ': ' + (S.dealerHidden ? dealerVal + ' + ?' : dealerVal) + '</div></div>' +
-        '<div class="pot-zone" id="potZone">' + Chips.stackHTML(S.bet * (S.doubled ? 2 : 1) * 2) + '<span class="pot-label">' + Core.esc(Core.t('Pot')) + '</span></div>' +
+        '<div class="pot-zone' + (S.phase === 'done' && S.result ? (S.result.outcome === 'win' ? ' pot-win' : S.result.outcome === 'lose' ? ' pot-lose' : '') : '') + '" id="potZone">' + Chips.stackHTML(S.bet * (S.doubled ? 2 : 1) * 2) + '<span class="pot-label">' + Core.esc(Core.t('Pot')) + '</span></div>' +
         '<div class="seat-row">' + CardsUI.seatHTML(Account.get().avatar || 'dealer', Account.get().name, Progress.rankFor(p.xp).cur.name, '') +
-        '<div class="hand-zone">' + CardsUI.handHTML(S.player, { faceUp: true }) + '</div>' +
+        '<div class="hand-zone">' + CardsUI.handHTML(S.player, { faceUp: true, stagger: S.phase === 'play' }) + '</div>' +
         '<div class="hand-total num">' + Core.esc(Core.t('Total')) + ': ' + bestValue(S.player) + '</div></div>' +
-        '<p class="game-msg" id="bjMsg">' + (S.result ? Core.esc(S.result.text) : '') + '</p>' +
+        '<p class="game-msg" id="bjMsg"></p>' +
         '<div class="balance-row"><span>' + Core.esc(Core.t('Your chips')) + ': <b class="num">' + p.chips + '</b></span>' +
-        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span></div>';
+        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span>' + Progress.rechargeHTML() + '</div>';
       if (S.phase === 'play') {
         inner += '<div class="toolbar-row" style="justify-content:center;">' +
           '<button type="button" class="btn" id="bjHitBtn">' + Core.esc(Core.t('Hit')) + '</button>' +
@@ -2345,6 +2659,7 @@ const BlackjackGame = (() => {
           '<button type="button" class="btn ghost" id="bjLeaveBtn">' + Core.esc(Core.t('Leave table')) + '</button></div>';
       }
     }
+    inner += CardsGame.historyHTML('blackjack');
     host.innerHTML = CardsUI.roomHTML(inner);
     if (S.phase === 'bet') {
       S.selector = Chips.createSelector(document.getElementById('bjSelector'), { balance: () => Progress.get().chips });
@@ -2414,8 +2729,9 @@ const BlackjackGame = (() => {
   async function stand() {
     if (S.phase !== 'play') return;
     S.dealerHidden = false;
+    S.banner = Core.t('Dealer is drawing…');
     render();
-    await CardsUI.delay(500);
+    await CardsUI.delay(600);
     while (bestValue(S.dealer) < 17) {
       S.dealer.push(S.deck.pop());
       Sounds.flip();
@@ -2426,6 +2742,7 @@ const BlackjackGame = (() => {
   }
   async function settle(kind) {
     const p = Progress.get();
+    S.banner = '';
     const pv = bestValue(S.player), dv = bestValue(S.dealer);
     let outcome, text, payout = 0, xp = 0;
     p.bjGames = (p.bjGames || 0) + 1;
@@ -2457,6 +2774,7 @@ const BlackjackGame = (() => {
       GameShared.recordLoss(p);
       Sounds.lose();
     }
+    CardsGame.recordHistory('blackjack', outcome, text, outcome === 'push' ? 0 : (outcome === 'win' && kind === 'blackjack' ? Math.floor(S.bet * 3 / 2) : S.bet));
     S.result = { outcome: outcome, text: text };
     S.phase = 'done';
     await Progress.save();
@@ -2479,7 +2797,7 @@ const BaccaratGame = (() => {
   function blank() {
     return { phase: 'bet', bet: 0, choice: 'player', deck: [], player: [], banker: [], result: null, selector: null };
   }
-  function start() { S = blank(); Progress.refillIfBroke(); render(); }
+  function start() { S = blank(); const rc = Progress.rechargeTick(); if (rc.status === 'granted') Core.toast(Core.t('100 chips recharged. Good luck!')); render(); }
   function render() {
     const host = document.getElementById('gameArea');
     if (!host) return;
@@ -2489,7 +2807,7 @@ const BaccaratGame = (() => {
       inner = '<div class="table-head"><h2>Baccarat</h2>' +
         '<p class="table-sub">' + Core.esc(Core.t('Virtual chips only. No real money is used or won in this app.')) + '</p></div>' +
         '<div class="balance-row"><span>' + Core.esc(Core.t('Your chips')) + ': <b class="num">' + p.chips + '</b></span>' +
-        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span></div>' +
+        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span>' + Progress.rechargeHTML() + '</div>' +
         '<div id="bacSelector"></div>' +
         '<div class="choice-row">' +
         ['player', 'banker', 'tie'].map(c =>
@@ -2503,20 +2821,22 @@ const BaccaratGame = (() => {
     } else {
       const pt = GameShared.mod10Total(S.player), bt = GameShared.mod10Total(S.banker);
       inner = '<div class="table-head"><h2>Baccarat</h2></div>' +
+        (S.phase === 'done' && S.result ? CardsUI.turnBannerHTML(S.result.text, S.result.outcome === 'win' ? 'win' : S.result.outcome === 'lose' ? 'lose' : 'push') : CardsUI.turnBannerHTML(Core.t('Dealing…'), 'dealer')) +
         '<div class="seat-row">' + CardsUI.seatHTML('highroller', Core.t('Banker'), 'High Roller', '') +
-        '<div class="hand-zone">' + CardsUI.handHTML(S.banker, { faceUp: true }) + '</div>' +
+        '<div class="hand-zone">' + CardsUI.handHTML(S.banker, { faceUp: true, stagger: S.phase !== 'done' }) + '</div>' +
         '<div class="hand-total num">' + Core.esc(Core.t('Banker')) + ': ' + bt + '</div></div>' +
-        '<div class="pot-zone" id="potZone">' + Chips.stackHTML(S.bet * 2) + '<span class="pot-label">' + Core.esc(Core.t('Pot')) + '</span></div>' +
+        '<div class="pot-zone' + (S.phase === 'done' && S.result ? (S.result.outcome === 'win' ? ' pot-win' : S.result.outcome === 'lose' ? ' pot-lose' : '') : '') + '" id="potZone">' + Chips.stackHTML(S.bet * 2) + '<span class="pot-label">' + Core.esc(Core.t('Pot')) + '</span></div>' +
         '<div class="seat-row">' + CardsUI.seatHTML(Account.get().avatar || 'dealer', Core.t('Player'), Progress.rankFor(p.xp).cur.name, '') +
-        '<div class="hand-zone">' + CardsUI.handHTML(S.player, { faceUp: true }) + '</div>' +
+        '<div class="hand-zone">' + CardsUI.handHTML(S.player, { faceUp: true, stagger: S.phase !== 'done' }) + '</div>' +
         '<div class="hand-total num">' + Core.esc(Core.t('Player')) + ': ' + pt + '</div></div>' +
-        '<p class="game-msg">' + (S.result ? Core.esc(S.result.text) : '') + '</p>' +
+        '<p class="game-msg"></p>' +
         '<div class="balance-row"><span>' + Core.esc(Core.t('Your chips')) + ': <b class="num">' + p.chips + '</b></span>' +
-        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span></div>' +
+        '<span class="balance-break">' + Chips.breakdownHTML(p.chips) + '</span>' + Progress.rechargeHTML() + '</div>' +
         (S.phase === 'done' ?
           '<div class="toolbar-row" style="justify-content:center;"><button type="button" class="btn" id="bacAgainBtn">' + Core.esc(Core.t('New hand')) + '</button>' +
           '<button type="button" class="btn ghost" id="bacLeaveBtn">' + Core.esc(Core.t('Leave table')) + '</button></div>' : '');
     }
+    inner += CardsGame.historyHTML('baccarat');
     host.innerHTML = CardsUI.roomHTML(inner);
     if (S.phase === 'bet') {
       S.selector = Chips.createSelector(document.getElementById('bacSelector'), { balance: () => Progress.get().chips });
@@ -2617,6 +2937,7 @@ const BaccaratGame = (() => {
       GameShared.recordLoss(p);
       Sounds.lose();
     }
+    CardsGame.recordHistory('baccarat', outcome, text, outcome === 'push' ? 0 : S.bet);
     S.result = { outcome: outcome, text: text, winner: winner };
     S.phase = 'done';
     Progress.save().then(() => Achievements.checkUnlocks()).then(() => render());
@@ -2652,9 +2973,14 @@ const PokerGame = (() => {
   }
   function start() {
     const p = Progress.get();
-    Progress.refillIfBroke();
+    const rc = Progress.rechargeTick();
+    if (rc.status === 'granted') Core.toast(Core.t('100 chips recharged. Good luck!'));
     const buyIn = Math.min(p.chips, 1000);
-    if (buyIn < 100) { Core.toast(Core.t('Not enough chips')); return false; }
+    if (buyIn < 100) {
+      const rl = Progress.rechargeLabel();
+      Core.toast(rl ? Core.t('Out of chips. 100 chips recharge in 10 minutes.') : Core.t('Not enough chips'));
+      return false;
+    }
     p.chips -= buyIn;
     Progress.save();
     S = blank();
@@ -2755,35 +3081,44 @@ const PokerGame = (() => {
     if (Math.abs(a.r - b.r) === 1) s += 3;
     return s;
   }
+  /* Bot decision: hand strength mapped to a rough equity, pot odds, and
+     position. A bot calls only when its equity beats the price of the call
+     (the call as a share of the pot after calling), with a personality edge:
+     tight needs a big edge, loose calls on a small one, balanced in between.
+     Late position (at most one active player left to act after this bot)
+     plays a little wider. Bots see only their own cards and the community. */
   function botAct(pl) {
     const call = toCall(pl);
     const cap = capBet(pl);
-    let strength;
-    if (S.street === 'preflop') strength = preflopScore(pl.hand);
+    let equity;
+    if (S.street === 'preflop') equity = Math.max(0.05, Math.min(0.9, preflopScore(pl.hand) / 65));
     else {
       const ev = PokerEval.evaluate7(pl.hand.concat(S.community));
-      strength = ev.cat * 10 + (ev.tie[0] || 0);
+      equity = Math.max(0.05, Math.min(0.95, (ev.cat * 10 + (ev.tie[0] || 0)) / 85));
     }
+    const act = activePlayers();
+    const idx = act.indexOf(pl);
+    const late = idx >= 0 && (act.length - 1 - idx) <= 1;
+    const potOdds = call > 0 ? call / (S.pot + call) : 0;
+    const edge = pl.strategy === 'tight' ? 0.12 : pl.strategy === 'loose' ? -0.06 : 0.03;
+    const raiseEdge = pl.strategy === 'tight' ? 0.25 : pl.strategy === 'loose' ? 0.05 : 0.15;
+    const raiseChance = pl.strategy === 'loose' ? 0.45 : pl.strategy === 'tight' ? 0.3 : 0.35;
+    const posBonus = late ? 0.05 : 0;
     const roll = Math.random();
     let action = 'call', amount = 0;
-    if (pl.strategy === 'tight') {
-      if (S.street === 'preflop') {
-        if (strength < 24 && call > 0) action = 'fold';
-        else if (strength >= 34 && cap > 0 && roll < 0.5) { action = 'raise'; amount = Math.min(cap, 60); }
-      } else {
-        if (strength < 18 && call > 0) action = 'fold';
-        else if (strength >= 45 && cap > 0 && roll < 0.4) { action = 'raise'; amount = Math.min(cap, Math.max(40, Math.floor(S.pot / 2))); }
+    if (call > 0) {
+      if (equity + posBonus < potOdds + edge) action = 'fold';
+      else if (equity > potOdds + raiseEdge && cap > 0 && roll < raiseChance) {
+        action = 'raise';
+        amount = Math.min(cap, Math.max(40, Math.floor(S.pot / 2)));
       }
-    } else if (pl.strategy === 'loose') {
-      if (roll < 0.3 && cap > 0) { action = 'raise'; amount = Math.min(cap, Math.max(40, Math.floor(S.pot / 2))); }
-      else if (strength < 12 && call > 40 && roll < 0.5) action = 'fold';
     } else {
-      if (S.street === 'preflop') {
-        if (strength < 20 && call > 20) action = 'fold';
-        else if (strength >= 32 && cap > 0 && roll < 0.45) { action = 'raise'; amount = Math.min(cap, 60); }
-      } else {
-        if (strength < 15 && call > 0) action = 'fold';
-        else if (strength >= 40 && cap > 0 && roll < 0.35) { action = 'raise'; amount = Math.min(cap, Math.max(40, Math.floor(S.pot / 2))); }
+      if (equity > 0.55 && cap > 0 && roll < 0.4) {
+        action = 'raise';
+        amount = Math.min(cap, Math.max(40, Math.floor(S.pot / 2)));
+      } else if (late && pl.strategy === 'loose' && cap > 0 && roll < 0.2) {
+        action = 'raise';
+        amount = Math.min(cap, 40);
       }
     }
     applyAction(pl, action, amount);
@@ -2960,7 +3295,7 @@ const PokerGame = (() => {
     return S;
   }
   function state() { return S; }
-  return { start: start, render: render, state: state, playerFold: playerFold, playerCall: playerCall, playerRaise: playerRaise, nextHand: nextHand, leaveTable: leaveTable, testHand: testHand, dealHand: dealHand };
+  return { start: start, render: render, state: state, playerFold: playerFold, playerCall: playerCall, playerRaise: playerRaise, nextHand: nextHand, leaveTable: leaveTable, testHand: testHand, dealHand: dealHand, botAct: botAct };
 })();
 
 /* ---------------- Solitaire (Klondike): single-player, tap or drag ---------------- */
@@ -3258,21 +3593,99 @@ const OnlineView = (() => {
   let S = null;
   let pollTimer = null;
   function blank() {
-    return { screen: 'menu', game: 'shan', code: null, me: null, state: null, bet: 0, selector: null, lastActionAt: 0 };
+    return { screen: 'menu', game: 'shan', code: null, me: null, state: null, bet: 0, selector: null, lastActionAt: 0, settledKey: null, lastStateJSON: '', rematchJoined: false };
   }
   function start() { S = blank(); render(); }
   function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+  /* One poll tick: fetch the match, note when the state changed (drives
+     the "opponent seems to have left" state), fix our seat after a rematch
+     swap, settle a finished match exactly once, and re-render. */
+  async function pollOnce() {
+    if (!S || !S.code) return;
+    try {
+      const st = await OnlineClient.api({ action: 'state', code: S.code });
+      const key = JSON.stringify(st);
+      if (key !== S.lastStateJSON) { S.lastStateJSON = key; S.lastActionAt = Date.now(); }
+      S.state = st;
+      syncSeat(st);
+      if (st.status === 'finished' && S.screen !== 'menu') {
+        const skey = S.code + '|' + (st.result || '') + '|' + (st.winner || '');
+        if (S.settledKey !== skey) { S.settledKey = skey; settleLocal(st); }
+      } else if (st.status !== 'finished') {
+        S.settledKey = null;
+      }
+      if (st.status === 'waiting' && st.p1 && st.p2) maybeJoinRematch(st);
+      render();
+    } catch (e) {}
+  }
   function startPoll() {
     stopPoll();
-    pollTimer = setInterval(async () => {
-      if (!S || !S.code) return;
-      try {
-        const st = await OnlineClient.api({ action: 'state', code: S.code });
-        S.state = st;
-        if (st.status === 'finished' && S.screen !== 'menu') settleLocal(st);
-        render();
-      } catch (e) {}
-    }, 2000);
+    pollTimer = setInterval(pollOnce, 2000);
+  }
+  /* Opponent connection state, from the polled match state only. 'left' is
+     a client-side read: the opponent's turn (or reveal) has not moved for
+     over 90 seconds. No presence data ever leaves the device. */
+  function opponentState(st, nowMs) {
+    const now = nowMs || Date.now();
+    if (!st) return 'waiting';
+    if (st.status === 'finished' || st.status === 'handdone') return 'done';
+    if (st.status === 'waiting') return (st.p1 && st.p2) ? 'rematch' : 'waiting';
+    if (st.status !== 'active') return 'waiting';
+    const isP1 = S.me === 'p1';
+    let oppTurn;
+    if (st.game === 'poker') oppTurn = st.turn === (isP1 ? 'p2' : 'p1');
+    else {
+      const revealed = st.revealed || {};
+      oppTurn = !!revealed[S.me] && !revealed[isP1 ? 'p2' : 'p1'];
+    }
+    if (!oppTurn) return 'you';
+    if (S.lastActionAt > 0 && now - S.lastActionAt > 90000) return 'left';
+    return 'thinking';
+  }
+  function oppPillHTML(st) {
+    const k = opponentState(st);
+    const text = k === 'you' ? Core.t('Your turn')
+      : k === 'thinking' ? Core.t('Opponent is thinking')
+      : k === 'left' ? Core.t('Opponent seems to have left')
+      : k === 'rematch' ? Core.t('Rematch requested')
+      : k === 'done' ? (st.result || Core.t('Match over'))
+      : Core.t('Waiting for a player to join.');
+    return '<div class="opp-status ' + k + '"><span class="opp-dot" aria-hidden="true"></span>' + Core.esc(text) + '</div>';
+  }
+  /* After a rematch the server swaps the seats. Re-derive our seat from the
+     names in the state, so the player who was p2 is not stuck playing p1's
+     cards. Skipped when both names are the same. */
+  function syncSeat(st) {
+    if (!st || !st.p1 || !st.p2) return;
+    const my = myName();
+    if (!my) return;
+    const p1IsMe = st.p1.name === my, p2IsMe = st.p2.name === my;
+    if (p1IsMe && !p2IsMe) S.me = 'p1';
+    else if (p2IsMe && !p1IsMe) S.me = 'p2';
+  }
+  /* Re-join to deal a fresh match after a rematch. The joiner becomes p2,
+     so this is only called by the player who is p2 after the swap. */
+  async function joinFreshMatch() {
+    const r = await OnlineClient.api({ action: 'join', code: S.code, name: myName(), rank: myRank(), avatar: Account.get().avatar || 'dealer' });
+    S.state = r.state || r;
+    S.me = r.me || S.me;
+    if (S.game === 'shan' && S.state && S.state.bet) {
+      const p = Progress.get();
+      p.chips -= S.state.bet;
+      S.bet = S.state.bet;
+      await Progress.save();
+    }
+    S.lastActionAt = Date.now();
+    return r;
+  }
+  /* If a rematch was requested and we are p2 after the swap, we are the one
+     who must re-join to deal the fresh match. Fires once per rematch. */
+  async function maybeJoinRematch(st) {
+    syncSeat(st);
+    if (S.me !== 'p2' || S.rematchJoined) return;
+    S.rematchJoined = true;
+    try { await joinFreshMatch(); render(); }
+    catch (e) { S.rematchJoined = false; }
   }
   function myName() { return Account.get().name; }
   function myRank() { return Progress.rankFor(Progress.get().xp).cur.name; }
@@ -3331,6 +3744,9 @@ const OnlineView = (() => {
       } else if (st.status === 'active') {
         body += '<div class="toolbar-row" style="justify-content:center;"><button type="button" class="btn ghost danger" id="onResignBtn">' + Core.esc(Core.t('Resign')) + '</button></div>';
       }
+      if (st.status === 'waiting' && st.p1 && st.p2) {
+        body += '<div class="toolbar-row" style="justify-content:center;"><button type="button" class="btn ghost" id="onLeaveBtn">' + Core.esc(Core.t('Leave table')) + '</button></div>';
+      }
     } else {
       const myHand = (st.hands && st.hands[S.me]) || [];
       const oppHand = (st.hands && st.hands[isP1 ? 'p2' : 'p1']) || [];
@@ -3363,10 +3779,13 @@ const OnlineView = (() => {
         body += '<div class="toolbar-row" style="justify-content:center;"><button type="button" class="btn ghost danger" id="onResignBtn">' + Core.esc(Core.t('Resign')) + '</button></div>';
         if (st.status === 'handdone') body += '<div class="toolbar-row" style="justify-content:center;margin-top:8px;"><button type="button" class="btn" id="onNextHandBtn">' + Core.esc(Core.t('Next hand')) + '</button></div>';
       }
+      if (st.status === 'waiting' && st.p1 && st.p2) {
+        body += '<div class="toolbar-row" style="justify-content:center;"><button type="button" class="btn ghost" id="onLeaveBtn">' + Core.esc(Core.t('Leave table')) + '</button></div>';
+      }
     }
     host.innerHTML = CardsUI.roomHTML(
       '<div class="table-head"><h2>' + Core.esc(st.game === 'shan' ? Core.t('Shan Koe Mee') : Core.t('Texas Holdem')) + ' · ' + Core.esc(Core.t('Online room')) + '</h2>' +
-      '<p class="table-sub">' + Core.esc(Core.t('Match code')) + ': <b class="num">' + Core.esc(S.code || '') + '</b> · ' + Core.esc(Core.t('Share this code with your friend.')) + '</p></div>' + body);
+      '<p class="table-sub">' + Core.esc(Core.t('Match code')) + ': <b class="num">' + Core.esc(S.code || '') + '</b> · ' + Core.esc(Core.t('Share this code with your friend.')) + '</p></div>' + oppPillHTML(st) + body);
     const reveal = document.getElementById('onRevealBtn');
     if (reveal) reveal.addEventListener('click', () => doAction({ action: 'action', code: S.code, me: S.me, type: 'reveal' }));
     const fold = document.getElementById('onFoldBtn');
@@ -3389,7 +3808,22 @@ const OnlineView = (() => {
     if (next) next.addEventListener('click', () => doAction({ action: 'action', code: S.code, me: S.me, type: 'nexthand' }));
     const rematch = document.getElementById('onRematchBtn');
     if (rematch) rematch.addEventListener('click', async () => {
-      try { const r = await OnlineClient.api({ action: 'rematch', code: S.code, me: S.me }); S.state = r; S.screen = 'play'; render(); } catch (e) { Core.toast(Core.t('Online server is not reachable right now. Bot games still work.')); }
+      try {
+        const r = await OnlineClient.api({ action: 'rematch', code: S.code, me: S.me });
+        S.me = r.me || S.me;
+        S.state = r;
+        S.screen = 'play';
+        S.rematchJoined = false;
+        S.lastActionAt = Date.now();
+        render();
+        /* The server swaps the seats on rematch. Whoever is p2 after the
+           swap re-joins to deal the fresh match; if that is us, do it now,
+           otherwise the opponent's poll does it and we wait. */
+        if (S.me === 'p2') {
+          try { S.rematchJoined = true; await joinFreshMatch(); render(); }
+          catch (e) { S.rematchJoined = false; Core.toast(Core.t('Rematch requested. Waiting for your opponent to start the new match.')); }
+        }
+      } catch (e) { Core.toast(Core.t('Online server is not reachable right now. Bot games still work.')); }
     });
     const resign = document.getElementById('onResignBtn');
     if (resign) resign.addEventListener('click', async () => {
@@ -3402,6 +3836,7 @@ const OnlineView = (() => {
     try {
       const r = await OnlineClient.api(body);
       S.state = r;
+      S.lastActionAt = Date.now();
       render();
     } catch (e) {
       Core.toast(Core.t('Online server is not reachable right now. Bot games still work.'));
@@ -3422,6 +3857,8 @@ const OnlineView = (() => {
         await Progress.save();
       }
       S.state = r.state || { game: S.game, status: 'waiting', code: r.code, p1: { name: myName(), rank: myRank(), avatar: Account.get().avatar || 'dealer' }, p2: null, bet: bet };
+      S.lastActionAt = Date.now();
+      S.rematchJoined = false;
       startPoll();
       render();
     } catch (e) {
@@ -3437,6 +3874,8 @@ const OnlineView = (() => {
       S.me = r.me || 'p2';
       S.screen = 'play';
       S.state = r.state || null;
+      S.lastActionAt = Date.now();
+      S.rematchJoined = false;
       if (S.game === 'shan' && S.state && S.state.bet) {
         const p = Progress.get();
         p.chips -= S.state.bet;
@@ -3470,7 +3909,7 @@ const OnlineView = (() => {
     await Achievements.checkUnlocks();
   }
   function state() { return S; }
-  return { start: start, render: render, state: state, stopPoll: stopPoll };
+  return { start: start, render: render, state: state, stopPoll: stopPoll, opponentState: opponentState, syncSeat: syncSeat, pollOnce: pollOnce };
 })();
 
 /* ---------------- Room themes: 8 casino rooms, 4 free, 4 unlocked with XP ---------------- */
@@ -3543,6 +3982,22 @@ const RULES = {
 const CardsGame = (() => {
   let current = null;
   let fastMode = false;
+  let history = [];
+  /* Round history: last 5 hands, session only, shown under the table. */
+  function recordHistory(game, outcome, text, pot) {
+    history.unshift({ game: game, outcome: outcome, text: text, pot: pot || 0 });
+    if (history.length > 5) history.length = 5;
+  }
+  function historyHTML(game) {
+    const rows = history.filter(h => !game || h.game === game);
+    let inner = '<div class="history-panel"><h4>' + Core.esc(Core.t('Recent hands')) + '</h4>';
+    if (!rows.length) {
+      inner += '<p class="note">' + Core.esc(Core.t('No hands yet. Play a hand to see it here.')) + '</p>';
+    } else {
+      inner += rows.map(h => '<div class="history-row ' + h.outcome + '"><span class="history-dot" aria-hidden="true"></span><span class="history-text">' + Core.esc(h.text) + '</span>' + (h.pot ? '<b class="num">' + (h.outcome === 'win' ? '+' : h.outcome === 'lose' ? '-' : '') + h.pot + '</b>' : '') + '</div>').join('');
+    }
+    return inner + '</div>';
+  }
   const GAMES = [
     { id: 'shan', name: 'Shan Koe Mee', desc: '3 cards, total mod 10. Shan beats all.', online: true },
     { id: 'poker', name: 'Texas Holdem', desc: 'You plus 3 bots. Best 5-card hand wins.', online: true },
@@ -3576,6 +4031,7 @@ const CardsGame = (() => {
   }
   function play(id) {
     current = id;
+    try { if (typeof Sounds !== 'undefined' && Sounds.Ambience) Sounds.Ambience.start(); } catch (e) {}
     if (id === 'shan') ShanGame.start();
     else if (id === 'poker') { if (PokerGame.start() === false) showPicker(); }
     else if (id === 'blackjack') BlackjackGame.start();
@@ -3604,9 +4060,11 @@ const CardsGame = (() => {
   }
   return {
     showPicker: showPicker, play: play, renderAll: renderAll, showRules: showRules, GAMES: GAMES,
-    get fastMode() { return fastMode; },
+    recordHistory: recordHistory, historyHTML: historyHTML,
+    get fastMode() { return fastMode || (typeof Core !== 'undefined' && Core.settings && Core.settings.speed === 'fast'); },
     set fastMode(v) { fastMode = !!v; },
-    get current() { return current; }
+    get current() { return current; },
+    get history() { return history; }
   };
 })();
 
@@ -3808,7 +4266,7 @@ const Home = (() => {
     const sub = document.getElementById('homeAccountSub');
     if (sub) sub.textContent = Core.t('Your chips are saved on this device.');
     const chipEl = document.getElementById('homeChips');
-    if (chipEl) chipEl.innerHTML = '<b class="num">' + p.chips + '</b> ' + Chips.breakdownHTML(p.chips);
+    if (chipEl) chipEl.innerHTML = '<b class="num">' + p.chips + '</b> ' + Chips.breakdownHTML(p.chips) + ' ' + Progress.rechargeHTML();
     const kpiGames = document.getElementById('kpiGames');
     if (kpiGames) kpiGames.textContent = (p.shanGames || 0) + (p.pokerGames || 0) + (p.bjGames || 0) + (p.bacGames || 0) + (p.solGames || 0);
     const kpiWin = document.getElementById('kpiWinRate');
@@ -3851,6 +4309,8 @@ const StatsView = (() => {
     set('statStreak', p.streak || 0);
     set('statBestStreak', p.bestStreak || 0);
     set('statChips', p.chips || 0);
+    const sr = document.getElementById('statRecharge');
+    if (sr) sr.innerHTML = Progress.rechargeHTML();
     set('statXp', p.xp || 0);
   }
   return { render: render };
@@ -4023,6 +4483,11 @@ const SettingsView = (() => {
       }).join('') + '</div>' +
       '<h3 style="margin-bottom:8px;">' + Core.esc(Core.t('Sound')) + '</h3>' +
       '<div class="seg" id="setSoundSeg" style="margin-bottom:16px;"><button type="button" data-sound="on" class="' + (s.sound ? 'on' : '') + '">' + Core.esc(Core.t('On')) + '</button><button type="button" data-sound="off" class="' + (!s.sound ? 'on' : '') + '">' + Core.esc(Core.t('Off')) + '</button></div>' +
+      '<h3 style="margin-bottom:8px;">' + Core.esc(Core.t('Game speed')) + '</h3>' +
+      '<div class="seg" id="setSpeedSeg" style="margin-bottom:16px;"><button type="button" data-speed="normal" class="' + (s.speed === 'fast' ? '' : 'on') + '">' + Core.esc(Core.t('Normal')) + '</button><button type="button" data-speed="fast" class="' + (s.speed === 'fast' ? 'on' : '') + '">' + Core.esc(Core.t('Fast')) + '</button></div>' +
+      '<h3 style="margin-bottom:8px;">' + Core.esc(Core.t('Casino ambience')) + '</h3>' +
+      '<div class="seg" id="setAmbSeg" style="margin-bottom:8px;"><button type="button" data-amb="on" class="' + (s.ambience !== false ? 'on' : '') + '">' + Core.esc(Core.t('On')) + '</button><button type="button" data-amb="off" class="' + (s.ambience === false ? 'on' : '') + '">' + Core.esc(Core.t('Off')) + '</button></div>' +
+      '<label class="field" style="margin-bottom:16px;"><span>' + Core.esc(Core.t('Ambience volume')) + '</span><input type="range" class="slider" id="ambVolSlider" min="0" max="100" step="5" value="' + Math.round((s.ambienceVol != null ? s.ambienceVol : 0.25) * 100) + '"></label>' +
       '<h3 style="margin-bottom:8px;">' + Core.esc(Core.t('Clear all data')) + '</h3>' +
       '<p class="note" style="margin-bottom:10px;">' + Core.esc(Core.t('Are you sure? This deletes every account and all progress on this device.')) + '</p>' +
       '<button class="btn ghost danger" id="clearDataBtn" type="button">' + Core.esc(Core.t('Clear all data')) + '</button>';
@@ -4032,8 +4497,29 @@ const SettingsView = (() => {
     card.querySelectorAll('#setSoundSeg button').forEach(b => b.addEventListener('click', () => {
       Core.settings.sound = b.dataset.sound === 'on';
       Core.saveSettingsNow();
+      if (typeof Sounds !== 'undefined' && Sounds.Ambience) {
+        if (Core.settings.sound) Sounds.Ambience.start(); else Sounds.Ambience.stop();
+      }
       render();
     }));
+    card.querySelectorAll('#setSpeedSeg button').forEach(b => b.addEventListener('click', () => {
+      Core.settings.speed = b.dataset.speed === 'fast' ? 'fast' : 'normal';
+      Core.saveSettingsNow();
+      render();
+    }));
+    card.querySelectorAll('#setAmbSeg button').forEach(b => b.addEventListener('click', () => {
+      const on = b.dataset.amb === 'on';
+      Core.settings.ambience = on;
+      if (typeof Sounds !== 'undefined' && Sounds.Ambience) Sounds.Ambience.setEnabled(on);
+      Core.saveSettingsNow();
+      render();
+    }));
+    const av = document.getElementById('ambVolSlider');
+    if (av) av.addEventListener('input', () => {
+      Core.settings.ambienceVol = Number(av.value) / 100;
+      if (typeof Sounds !== 'undefined' && Sounds.Ambience) Sounds.Ambience.setVolume(Number(av.value) / 100);
+      Core.saveSettingsNow();
+    });
     document.getElementById('clearDataBtn').addEventListener('click', async () => {
       if (!window.confirm(Core.t('Are you sure? This deletes every account and all progress on this device.'))) return;
       await Account.clearAllData();
@@ -4069,6 +4555,7 @@ const SupportView = (() => {
       coffee.innerHTML =
         '<h2>' + Core.esc(Core.t('Buy the creator a cup of coffee')) + '</h2>' +
         '<p class="note" style="margin-bottom:10px;">' + Core.esc(Core.t('Scan to pay with KBZPay')) + '</p>' +
+        '<p class="note" style="margin-bottom:10px;">' + Core.esc(Core.t('A coffee donation gives 1500 chips.')) + '</p>' +
         '<img class="support-qr" src="kbzpay-qr.jpg" alt="KBZPay QR">' +
         '<div style="margin-top:12px;"><input type="file" id="coffeeShot" accept="image/*" class="hidden">' +
         '<button class="btn ghost small" id="coffeeShotBtn" type="button">' + Core.esc(Core.t('Upload your payment screenshot')) + '</button></div>' +
@@ -4082,8 +4569,7 @@ const SupportView = (() => {
         try {
           const reader = new FileReader();
           reader.onload = async () => {
-            await Store.put('coffees', { id: Core.uid(), data: reader.result, date: Core.todayISO() });
-            Core.toast(Core.t('Screenshot saved'));
+            await grantCoffeeReward({ id: Core.uid(), data: reader.result, date: Core.todayISO(), rewarded: false });
             renderCoffees();
           };
           reader.readAsDataURL(f);
@@ -4092,14 +4578,26 @@ const SupportView = (() => {
       renderCoffees();
     }
   }
+  /* A coffee donation grants 1500 chips, once per donation record. The record is marked rewarded when the grant lands, so the same screenshot can never grant twice. The grant is a direct add, not a recharge: it does not wait on the 10-minute timer, and it stops a running recharge timer because chips are above 0 again. */
+  async function grantCoffeeReward(record) {
+    if (!record || record.rewarded) return false;
+    record.rewarded = true;
+    await Store.put('coffees', record);
+    Progress.addChips(1500);
+    Core.toast(Core.t('1500 chips added, thanks for the coffee'));
+    try { Sounds.win(); } catch (e) {}
+    try { RankUp.launchConfetti(); } catch (e) {}
+    Home.render();
+    return true;
+  }
   async function renderCoffees() {
     const list = document.getElementById('coffeeList');
     if (!list) return;
     const all = await Store.getAll('coffees');
     if (!all.length) { list.innerHTML = '<p class="note">' + Core.esc(Core.t('No coffees yet.')) + '</p>'; return; }
-    list.innerHTML = all.map(c => '<div style="margin-top:8px;"><img class="support-qr" src="' + c.data + '" alt=""><p class="note">' + Core.esc(c.date || '') + '</p></div>').join('');
+    list.innerHTML = all.map(c => '<div style="margin-top:8px;"><img class="support-qr" src="' + c.data + '" alt=""><p class="note">' + Core.esc(c.date || '') + (c.rewarded ? ' \u00b7 ' + Core.esc(Core.t('1500 chips added')) : '') + '</p></div>').join('');
   }
-  return { render: render };
+  return { render: render, grantCoffeeReward: grantCoffeeReward };
 })();
 
 /* ---------------- Terms and cookies ---------------- */
@@ -4111,7 +4609,7 @@ function renderTerms() {
     '<p>NES:Cards is a card games app in the NES system. Five games: Shan Koe Mee, Texas Holdem Poker, Blackjack, Baccarat, and Solitaire.</p>' +
     '<p>All chips in this app are virtual. No real money is used, won, or lost. There are no purchases, no cash-outs, and no real gambling.</p>' +
     '<p>Your account, chips, stats, and photo stay on this device. Online matches use a small server only to pass cards and actions between the two players. Nothing else is sent to a server.</p>' +
-    '<p>Online play in v1.0.0 covers Shan Koe Mee and Poker heads-up only. Blackjack, Baccarat, and Solitaire are bot or single-player games.</p>' +
+    '<p>Online play in v1.1.0 covers Shan Koe Mee and Poker heads-up only. Blackjack, Baccarat, and Solitaire are bot or single-player games.</p>' +
     '<p>Play responsibly. If card games stop being fun, take a break.</p>';
 }
 function renderCookies() {
@@ -4122,11 +4620,31 @@ function renderCookies() {
     '<p>The lofi player loads audio from Pixabay when you play it. Clearing your browser data removes everything NES:Cards stored.</p>';
 }
 
+/* Chip recharge tick: grants 100 chips when the 10-minute timer finishes, with a small celebration, and refreshes every recharge countdown on screen once a second. */
+function rechargeTickUI() {
+  try {
+    const r = Progress.rechargeTick();
+    if (r.status === 'granted') {
+      Core.toast(Core.t('100 chips recharged. Good luck!'));
+      try { Sounds.win(); } catch (e) {}
+      try { RankUp.launchConfetti(); } catch (e) {}
+      Home.render();
+      if (typeof CardsGame !== 'undefined' && CardsGame.renderAll) CardsGame.renderAll();
+    }
+    const label = Progress.rechargeLabel();
+    document.querySelectorAll('[data-recharge]').forEach(el => {
+      el.textContent = label;
+      el.classList.toggle('hidden', !label);
+    });
+  } catch (e) {}
+}
+
 /* ---------------- App init ---------------- */
 async function initApp() {
   const $ = Core.$;
   if (Core.MAINTENANCE) { Core.startMaintenance(); return; }
   Core.clearMaintenanceStart();
+  Core.initLofi(); // header lofi player is live in normal mode; its play/pause events duck Ambience
   Core.applyTheme(Core.settings.theme);
   Core.applyAppTheme(Core.settings.appTheme);
   Core.applyLang(Core.settings.lang, true);
@@ -4139,6 +4657,8 @@ async function initApp() {
   renderTerms();
   renderCookies();
   Home.render();
+  rechargeTickUI();
+  setInterval(rechargeTickUI, 1000);
   document.getElementById('langSeg').addEventListener('click', e => {
     const b = e.target.closest('[data-lang]');
     if (b) Core.applyLang(b.dataset.lang);
@@ -4166,6 +4686,9 @@ async function initApp() {
   document.getElementById('heroPlayBtn').addEventListener('click', () => Core.go('play'));
   document.getElementById('heroOnlineBtn').addEventListener('click', () => Core.go('online'));
   window.addEventListener('hashchange', () => Core.route());
+  document.addEventListener('pointerdown', function onFirstTap() {
+    try { if (typeof Sounds !== 'undefined' && Sounds.Ambience) Sounds.Ambience.start(); } catch (e) {}
+  }, { once: true });
   Core.route();
   if (Core.termsNeeded()) Core.showTermsGate();
   else Core.maybeShowWhatsNew();
@@ -4174,7 +4697,7 @@ async function initApp() {
     if (bf) bf.style.width = '100%';
   } catch (e) {}
 }
-window.__nesCards = { Core: Core, Store: Store, Avatars: Avatars, Account: Account, Progress: Progress, Achievements: Achievements, Sounds: Sounds, Chips: Chips, CardsUI: CardsUI, PokerEval: PokerEval, GameShared: GameShared, ShanGame: ShanGame, BlackjackGame: BlackjackGame, BaccaratGame: BaccaratGame, PokerGame: PokerGame, SolitaireGame: SolitaireGame, OnlineClient: OnlineClient, OnlineView: OnlineView, RoomThemes: RoomThemes, Ranks: Ranks, RankUp: RankUp, CardsGame: CardsGame, Home: Home, StatsView: StatsView, MedalsView: MedalsView, AccountView: AccountView, SettingsView: SettingsView, SupportView: SupportView, MaintGame: MaintGame };
+window.__nesCards = { Core: Core, Store: Store, Avatars: Avatars, Account: Account, Progress: Progress, Achievements: Achievements, Sounds: Sounds, Chips: Chips, CardsUI: CardsUI, PokerEval: PokerEval, GameShared: GameShared, ShanGame: ShanGame, BlackjackGame: BlackjackGame, BaccaratGame: BaccaratGame, PokerGame: PokerGame, SolitaireGame: SolitaireGame, OnlineClient: OnlineClient, OnlineView: OnlineView, RoomThemes: RoomThemes, Ranks: Ranks, RankUp: RankUp, CardsGame: CardsGame, Home: Home, StatsView: StatsView, MedalsView: MedalsView, AccountView: AccountView, SettingsView: SettingsView, SupportView: SupportView, MaintGame: MaintGame, rechargeTickUI: rechargeTickUI };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
 else initApp();
 
